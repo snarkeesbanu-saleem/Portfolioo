@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="S. Narkees Banu - AI Engineer & Data Scientist Portfolio | Chennai">
+    <title>S. Narkees Banu | AI Engineer & Data Scientist</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #7C3AED;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1E1B4B 0%, #312E81 100%);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, #7C3AED, #A78BFA);
+            border-radius: 9999px;
+        }
+        
+        .project-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(124 58 237 / 0.3);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #A78BFA;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Animated NB Avatar */
+        .nb-avatar {
+            animation: floatGlow 5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 15px rgba(124, 58, 237, 0.3));
+        }
+        
+        @keyframes floatGlow {
+            0% { transform: translateY(0px); filter: drop-shadow(0 5px 10px rgba(124, 58, 237, 0.2));}
+            50% { transform: translateY(-12px); filter: drop-shadow(0 20px 20px rgba(167, 139, 250, 0.4));}
+            100% { transform: translateY(0px); filter: drop-shadow(0 5px 10px rgba(124, 58, 237, 0.2));}
+        }
+        
+        .shimmer-border {
+            position: relative;
+            overflow: hidden;
+            border-radius: 2rem;
+        }
+        
+        .shimmer-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: skewX(-25deg);
+            animation: shimmer 4s infinite;
+            pointer-events: none;
+            z-index: 2;
+            border-radius: 2rem;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%;}
+            100% { left: 150%;}
+        }
+        
+        /* loading spinner */
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #FFF;
+            border-bottom-color: #7C3AED;
+            border-radius: 50%;
+            display: inline-block;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-200">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 bg-zinc-950/80 backdrop-blur-lg border-b border-zinc-800 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-violet-600 rounded-2xl flex items-center justify-center text-2xl font-bold">SN</div>
+                <h1 class="text-2xl font-bold tracking-tight">S. Narkees Banu</h1>
+            </div>
+            
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-zinc-300 hover:text-white">Home</a>
+                <a href="#about" class="nav-link text-zinc-300 hover:text-white">About</a>
+                <a href="#skills" class="nav-link text-zinc-300 hover:text-white">Skills</a>
+                <a href="#projects" class="nav-link text-zinc-300 hover:text-white">Projects</a>
+                <a href="#contact" class="nav-link text-zinc-300 hover:text-white">Contact</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://github.com/snarkeesbanu-saleem" target="_blank"
+                   class="flex items-center gap-2 px-5 py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-2xl text-sm font-medium transition-all">
+                    <i class="fab fa-github"></i>
+                    <span>GitHub</span>
+                </a>
+                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-zinc-800">
+            <div class="px-6 py-6 flex flex-col gap-6 text-lg">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+                <a href="https://github.com/snarkeesbanu-saleem" target="_blank" class="flex items-center gap-3 text-violet-400">
+                    <i class="fab fa-github text-2xl"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION with NB Initials Avatar -->
+    <section id="home" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-2 rounded-3xl text-sm font-medium">
+                    <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Available for opportunities
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-bold leading-tight tracking-tighter">
+                    Hi, I'm <span class="text-violet-400">S. Narkees Banu</span>
+                </h1>
+                
+                <p class="text-3xl text-zinc-400 font-light">
+                    AI Engineer & Data Scientist<br>from Chennai, Tamil Nadu
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects"
+                       class="px-8 py-4 bg-violet-600 hover:bg-violet-700 text-white font-semibold rounded-2xl flex items-center gap-3 transition-all">
+                        View My Projects
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    
+                    <a href="#contact"
+                       class="px-8 py-4 border border-violet-400 hover:bg-violet-500/10 font-semibold rounded-2xl flex items-center gap-3 transition-all">
+                        Get in Touch
+                    </a>
+                </div>
+                
+                <div class="flex gap-6 text-4xl">
+                    <a href="https://www.linkedin.com/in/snarkeesbanu" target="_blank" class="hover:text-violet-400 transition-colors"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://github.com/snarkeesbanu-saleem" target="_blank" class="hover:text-violet-400 transition-colors"><i class="fab fa-github"></i></a>
+                    <a href="mailto:snarkeesbanu@gmail.com" class="hover:text-violet-400 transition-colors"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <!-- NB Initials Avatar with animation -->
+            <div class="flex justify-center">
+                <div class="relative nb-avatar shimmer-border">
+                    <div class="w-80 h-80 md:w-96 md:h-96 rounded-3xl bg-gradient-to-br from-violet-500 to-fuchsia-600 flex items-center justify-center shadow-2xl border-4 border-violet-300/50">
+                        <span class="text-7xl md:text-8xl font-bold text-white drop-shadow-lg">NB</span>
+                    </div>
+                    <div class="absolute -bottom-5 right-4 bg-black/60 backdrop-blur-md text-xs px-4 py-1.5 rounded-full border border-violet-400/50 text-violet-200 font-medium">
+                        <i class="fas fa-code mr-1"></i> AI Engineer
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-2 text-xs tracking-widest">
+            <span>SCROLL FOR MORE</span>
+            <i class="fas fa-chevron-down animate-bounce"></i>
+        </div>
+    </section>
+
+    <!-- ABOUT section (removed specified phrases) -->
+    <section id="about" class="py-24 bg-zinc-950">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="section-title text-5xl font-bold mb-4">About Me</h2>
+            <p class="text-zinc-400 max-w-3xl mb-12 text-lg leading-relaxed">
+                I'm Narkees, an AI Engineer and Data Scientist from Chennai with a deep passion for intelligent systems, predictive modeling, and ethical AI. Currently pursuing B.E. in Computer Science, I build solutions that make data tell meaningful stories.
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <h3 class="text-violet-400 text-xl font-semibold mb-4">Education</h3>
+                    <p class="text-2xl font-medium">B.E. Computer Science & Engineering</p>
+                    <p class="text-zinc-400">Anand Institute of Higher Technology, Chennai</p>
+                    <div class="mt-6 text-sm text-emerald-400">• Expected Graduation: 2027</div>
+                </div>
+                
+                <div class="bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <h3 class="text-violet-400 text-xl font-semibold mb-4">Current Focus</h3>
+                    <div class="space-y-4 text-lg">
+                        <div class="flex gap-4 items-center">
+                            <i class="fas fa-brain text-2xl text-violet-400"></i>
+                            <div>Machine Learning & Predictive Modeling</div>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                            <i class="fas fa-database text-2xl text-violet-400"></i>
+                            <div>Data Analysis & Visualization</div>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                            <i class="fas fa-code text-2xl text-violet-400"></i>
+                            <div>Building Intelligent Applications</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-zinc-900 rounded-3xl p-8 border border-zinc-800">
+                    <h3 class="text-violet-400 text-xl font-semibold mb-4">Interests</h3>
+                    <p class="text-lg">
+                        Generative AI, computer vision, and creating tools that make life smarter and more efficient.
+                    </p>
+                    <div class="mt-8 text-6xl">🚀</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-24 bg-zinc-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="section-title text-5xl font-bold inline-block mx-auto">Skills & Technologies</h2>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fab fa-python text-6xl text-blue-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Python</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-brain text-6xl text-violet-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Machine Learning</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-robot text-6xl text-cyan-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Deep Learning</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-chart-line text-6xl text-green-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Data Analysis</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-database text-6xl text-teal-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Pandas & NumPy</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-code text-6xl text-indigo-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Jupyter Notebooks</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-git-alt text-6xl text-orange-500 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Git & GitHub</h4>
+                </div>
+                <div class="bg-zinc-950 p-8 rounded-3xl text-center border border-zinc-800 hover:border-violet-400 transition-all">
+                    <i class="fas fa-globe text-6xl text-pink-400 mb-6"></i>
+                    <h4 class="font-semibold text-2xl">Web Basics</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DYNAMIC PROJECTS SECTION - ALL REPOS FROM GITHUB -->
+    <section id="projects" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 flex-wrap gap-4">
+                <h2 class="section-title text-5xl font-bold">📚 My Projects</h2>
+                <a href="https://github.com/snarkeesbanu-saleem?tab=repositories" target="_blank"
+                   class="text-violet-400 hover:text-violet-300 flex items-center gap-2 text-sm font-medium border border-zinc-700 px-4 py-2 rounded-xl transition">
+                    View all on GitHub <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+            
+            <div id="projects-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="col-span-full flex justify-center py-20">
+                    <div class="loader"></div>
+                    <p class="ml-4 text-zinc-400">Fetching latest repositories from GitHub...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 bg-zinc-950">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="section-title text-5xl font-bold text-center mb-4">Get in Touch</h2>
+            <p class="text-center text-zinc-400 mb-16">Reach out for collaborations, internships, or just to chat about AI and data science!</p>
+            
+            <form id="contact-form" class="space-y-8 bg-zinc-900 rounded-3xl p-10 border border-zinc-800">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm mb-2 text-zinc-400">Your Name</label>
+                        <input type="text" id="name" required class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-400 rounded-2xl px-6 py-5 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-2 text-zinc-400">Email Address</label>
+                        <input type="email" id="email" required class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-400 rounded-2xl px-6 py-5 outline-none">
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm mb-2 text-zinc-400">Message</label>
+                    <textarea id="message" rows="6" required class="w-full bg-zinc-950 border border-zinc-700 focus:border-violet-400 rounded-3xl px-6 py-5 outline-none"></textarea>
+                </div>
+                
+                <button type="submit" class="w-full py-6 bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white font-semibold text-xl rounded-3xl hover:brightness-110 transition">
+                    Send Message
+                </button>
+            </form>
+            
+            <p class="text-center text-sm text-zinc-500 mt-8">
+                Or email directly: <span class="text-violet-400">snarkeesbanu@gmail.com</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black py-12 text-center text-zinc-500 text-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <p>Made with passion in Chennai, Tamil Nadu • 2026</p>
+            <div class="mt-6 flex justify-center gap-8 text-2xl">
+                <a href="https://www.linkedin.com/in/snarkeesbanu" target="_blank" class="hover:text-violet-400"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/snarkeesbanu-saleem" target="_blank" class="hover:text-violet-400"><i class="fab fa-github"></i></a>
+                <a href="mailto:snarkeesbanu@gmail.com" class="hover:text-violet-400"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Fetch all GitHub repositories
+        const username = 'snarkeesbanu-saleem';
+        const projectsContainer = document.getElementById('projects-container');
+        
+        const imagePool = [
+            'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1555949963-aa79d0ebc8fb?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1556740714-a8395b3a74dd?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=600&h=350&q=80',
+            'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&h=350&q=80'
+        ];
+        
+        async function fetchAllRepos() {
+            try {
+                projectsContainer.innerHTML = `<div class="col-span-full flex justify-center py-20"><div class="loader"></div><p class="ml-4 text-zinc-400">Loading projects from GitHub...</p></div>`;
+                const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`);
+                if (!response.ok) throw new Error(`GitHub API error: ${response.status}`);
+                const repos = await response.json();
+                if (!repos.length) {
+                    projectsContainer.innerHTML = `<div class="col-span-full text-center py-16 text-zinc-400"><i class="fas fa-folder-open text-5xl mb-3"></i><p>No public repositories found</p></div>`;
+                    return;
+                }
+                renderProjects(repos);
+            } catch (error) {
+                console.error(error);
+                projectsContainer.innerHTML = `<div class="col-span-full text-center py-16 text-red-400 border border-red-800/30 rounded-2xl bg-red-950/20"><i class="fas fa-exclamation-triangle text-4xl mb-3"></i><p>Unable to load repositories. Please check GitHub or refresh.</p><a href="https://github.com/${username}" target="_blank" class="text-violet-400 underline mt-2 inline-block">Visit GitHub directly →</a></div>`;
+            }
+        }
+        
+        function renderProjects(repos) {
+            if (!repos.length) return;
+            projectsContainer.innerHTML = '';
+            repos.forEach((repo, idx) => {
+                const imgIndex = idx % imagePool.length;
+                const projectImage = imagePool[imgIndex];
+                const repoName = repo.name.replace(/-/g, ' ').replace(/_/g, ' ');
+                const description = repo.description ? (repo.description.length > 100 ? repo.description.slice(0, 100) + '...' : repo.description) : "Innovative AI/ML project, check out the code on GitHub!";
+                const language = repo.language || "Jupyter Notebook / Python";
+                const stars = repo.stargazers_count;
+                const updatedAt = new Date(repo.updated_at).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
+                
+                const card = document.createElement('div');
+                card.className = "project-card bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800 hover:border-violet-500/70 transition-all";
+                card.innerHTML = `
+                    <div class="relative overflow-hidden h-56 bg-zinc-800">
+                        <img src="${projectImage}" alt="${repo.name}" class="w-full h-full object-cover" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/600x350/1E1B4B/7C3AED?text=AI+Project';">
+                        ${stars > 0 ? `<div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded-full text-xs flex items-center gap-1"><i class="fas fa-star text-yellow-400"></i> ${stars}</div>` : ''}
+                    </div>
+                    <div class="p-7">
+                        <h3 class="text-2xl font-semibold mb-2 text-violet-300 line-clamp-1">${repoName}</h3>
+                        <p class="text-zinc-400 text-sm mb-3 line-clamp-2">${description}</p>
+                        <div class="flex flex-wrap gap-2 mb-5">
+                            <span class="text-xs bg-zinc-800 px-3 py-1 rounded-full"><i class="fas fa-code mr-1"></i>${language}</span>
+                            <span class="text-xs bg-zinc-800 px-3 py-1 rounded-full"><i class="far fa-calendar-alt mr-1"></i>${updatedAt}</span>
+                        </div>
+                        <div class="flex items-center justify-between mt-1">
+                            <a href="${repo.html_url}" target="_blank" class="text-violet-400 hover:text-violet-300 text-sm font-medium flex items-center gap-1 transition">Repository <i class="fas fa-arrow-right"></i></a>
+                            ${repo.homepage ? `<a href="${repo.homepage}" target="_blank" class="text-zinc-400 hover:text-white text-xs">Live Demo <i class="fas fa-external-link-alt"></i></a>` : ''}
+                        </div>
+                    </div>
+                `;
+                projectsContainer.appendChild(card);
+            });
+        }
+        
+        // Load projects on page load
+        window.addEventListener('load', () => {
+            fetchAllRepos();
+        });
+        
+        // Contact form submission alert
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert("✨ Thank you for reaching out! I'll respond within 48 hours.");
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
